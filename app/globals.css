@@ -7,9 +7,9 @@
 /* ===== BASE LAYER ===== */
 @layer base {
   :root {
-    --color-primary: var(--accent-primary, #C9A24D);
+    --color-primary: var(--accent-primary, #F2B91B);
     --color-primary-foreground: #ffffff;
-    --color-secondary: var(--accent-secondary, #8F7A4B);
+    --color-secondary: var(--accent-secondary, #B77A06);
     --color-secondary-foreground: #ffffff;
     --color-accent: #22d3ee;
     --color-accent-foreground: #ffffff;
@@ -25,12 +25,12 @@
     --color-foreground-rgb: 250, 250, 250;
     
     /* Default theme colors (red) */
-    --accent-primary: #C9A24D;
-    --accent-secondary: #E0C37A;
-    --accent-tertiary: #8F7A4B;
-    --accent-gradient: linear-gradient(135deg, #C9A24D, #E0C37A, #8F7A4B);
-    --accent-glow: 0 0 40px rgba(201, 162, 77, 0.4);
-    --gradient-radial: radial-gradient(ellipse at center, rgba(201, 162, 77, 0.2) 0%, transparent 70%);
+    --accent-primary: #F2B91B;
+    --accent-secondary: #FFE27A;
+    --accent-tertiary: #B77A06;
+    --accent-gradient: linear-gradient(115deg, #A86A05 0%, #F6C12C 22%, #FFF0A0 38%, #F2B91B 54%, #B77A06 78%, #FFD84D 100%);
+    --accent-glow: 0 0 40px rgba(242, 185, 27, 0.4);
+    --gradient-radial: radial-gradient(ellipse at center, rgba(242, 185, 27, 0.2) 0%, transparent 70%);
   }
 
   /* Dark theme deck vars (default) */
@@ -70,12 +70,12 @@
 
   /* Red Theme (default) */
   [data-color-theme="red"] {
-    --accent-primary: #C9A24D;
-    --accent-secondary: #E0C37A;
-    --accent-tertiary: #8F7A4B;
-    --accent-gradient: linear-gradient(135deg, #C9A24D, #E0C37A, #8F7A4B);
-    --accent-glow: 0 0 40px rgba(201, 162, 77, 0.4);
-    --gradient-radial: radial-gradient(ellipse at center, rgba(201, 162, 77, 0.2) 0%, transparent 70%);
+    --accent-primary: #F2B91B;
+    --accent-secondary: #FFE27A;
+    --accent-tertiary: #B77A06;
+    --accent-gradient: linear-gradient(115deg, #A86A05 0%, #F6C12C 22%, #FFF0A0 38%, #F2B91B 54%, #B77A06 78%, #FFD84D 100%);
+    --accent-glow: 0 0 40px rgba(242, 185, 27, 0.4);
+    --gradient-radial: radial-gradient(ellipse at center, rgba(242, 185, 27, 0.2) 0%, transparent 70%);
   }
 
   /* Cyan Theme */
@@ -144,7 +144,7 @@
   }
 
   ::selection {
-    background-color: rgba(201, 162, 77, 0.3);
+    background-color: rgba(242, 185, 27, 0.3);
     color: #fafafa;
   }
 
@@ -154,7 +154,7 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
   :focus-visible {
-    outline: 2px solid var(--accent-primary, #C9A24D);
+    outline: 2px solid var(--accent-primary, #F2B91B);
     outline-offset: 2px;
   }
 }
@@ -162,19 +162,19 @@
 /* ===== COMPONENT LAYER ===== */
 @layer components {
   .gradient-text {
-    background: var(--accent-gradient, linear-gradient(135deg, #C9A24D 0%, #E0C37A 25%, #B08D3E 75%, #8F7A4B 100%));
+    background: var(--accent-gradient, linear-gradient(115deg, #A86A05 0%, #F6C12C 22%, #FFF0A0 38%, #F2B91B 54%, #B77A06 78%, #FFD84D 100%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .glow-text {
-    text-shadow: 0 0 20px rgba(201, 162, 77, 0.5), 0 0 40px rgba(201, 162, 77, 0.3);
+    text-shadow: 0 0 20px rgba(242, 185, 27, 0.5), 0 0 40px rgba(242, 185, 27, 0.3);
   }
 
   .glow-red,
   .glow-primary {
-    box-shadow: var(--accent-glow, 0 0 20px rgba(201, 162, 77, 0.4));
+    box-shadow: var(--accent-glow, 0 0 20px rgba(242, 185, 27, 0.4));
   }
 
   .glow-purple {
@@ -200,17 +200,17 @@
   }
 
   .glow-bg-red {
-    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-primary, #C9A24D) 15%, transparent) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-primary, #F2B91B) 15%, transparent) 0%, transparent 70%);
   }
 
   .glow-bg-purple {
-    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 15%, transparent) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-tertiary, #B77A06) 15%, transparent) 0%, transparent 70%);
   }
 
   .glow-bg-mixed {
     background:
-      radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--accent-primary, #C9A24D) 10%, transparent) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 70%, color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 10%, transparent) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--accent-primary, #F2B91B) 10%, transparent) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, color-mix(in srgb, var(--accent-tertiary, #B77A06) 10%, transparent) 0%, transparent 50%);
   }
 
   .hex-pattern {
@@ -227,7 +227,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 50%, transparent));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary, #F2B91B) 50%, transparent), color-mix(in srgb, var(--accent-tertiary, #B77A06) 50%, transparent));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -235,16 +235,16 @@
   }
 
   .card-glow:hover {
-    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-primary, #C9A24D) 15%, transparent), 0 0 60px color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 10%, transparent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-primary, #F2B91B) 15%, transparent), 0 0 60px color-mix(in srgb, var(--accent-tertiary, #B77A06) 10%, transparent);
   }
 
   .btn-glow:hover {
-    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), 0 0 40px color-mix(in srgb, var(--accent-primary, #C9A24D) 30%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary, #F2B91B) 50%, transparent), 0 0 40px color-mix(in srgb, var(--accent-primary, #F2B91B) 30%, transparent);
   }
 
   .line-glow {
     height: 1px;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-primary, #F2B91B) 50%, transparent), transparent);
   }
 
   /* NOTE: text-primary, text-secondary, bg-primary etc. are generated by Tailwind
@@ -305,10 +305,10 @@
 
 /* Brass is too pale on white: darker value in light mode */
 [data-theme="light"][data-color-theme="red"] {
-  --accent-primary: #8A6A1F;
-  --accent-secondary: #A98630;
-  --accent-tertiary: #6E5A2E;
-  --accent-gradient: linear-gradient(135deg, #8A6A1F, #A98630, #6E5A2E);
+  --accent-primary: #9A7413;
+  --accent-secondary: #B58A1A;
+  --accent-tertiary: #7A5A10;
+  --accent-gradient: linear-gradient(135deg, #9A7413, #B58A1A, #7A5A10);
   --accent-glow: 0 0 40px rgba(138, 106, 31, 0.25);
 }
 
@@ -323,9 +323,9 @@
   --color-card: #111111;
   --color-card-foreground: #F4EFE6;
   --color-border: #2a2a2a;
-  --accent-primary: #C9A24D;
-  --accent-secondary: #E0C37A;
-  --accent-tertiary: #8F7A4B;
+  --accent-primary: #F2B91B;
+  --accent-secondary: #FFE27A;
+  --accent-tertiary: #B77A06;
   background: #0A0A0B;
   color: #F4EFE6;
 }

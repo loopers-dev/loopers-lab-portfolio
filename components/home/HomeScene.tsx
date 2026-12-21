@@ -21,7 +21,7 @@ export interface HomeState {
 
 export const PROJECT_IMAGES = ['/home/academix.jpg', '/home/nclake.jpg', '/home/selecttech.jpg'];
 
-const BRASS = '#C9A24D';
+const BRASS = '#F2B91B';
 const SHOW_PORTALS = false;
 
 /* ───────────────────────── The stream's path ───────────────────────── */
@@ -102,6 +102,8 @@ uniform vec2 uMouse;
 uniform float uAspect;
 uniform float uTanHalf;
 uniform float uInter;
+uniform float uSparkP;
+uniform float uPxr;
 attribute float aU;
 attribute float aR;
 attribute float aTheta;
@@ -115,6 +117,7 @@ attribute vec3 aColor;
 varying vec3 vColor;
 varying float vSeed;
 varying float vGlow;
+varying float vSpark;
 
 float widthAt(float u){
   float s = 0.5 + 0.5 * sin(u * 12.56637 + 1.0);
@@ -167,6 +170,7 @@ void main(){
   vec3 tintMul = vec3(1.0);
   float sizeMul = 1.0;
   float onWord = 0.0;
+  float spark = 0.0;
 
   /* Burst: the column blows apart and settles into the Milky Way, a bright bulge with two arms
      seen at a slant across the whole screen. Dust sits in the mid-plane as the dark lane. */
@@ -189,7 +193,7 @@ void main(){
     vec3 outward = normalize(hx - uInfC + vec3(0.0001));
     X = mix(X, gx, bb) + outward * sin(bb * 3.14159265) * 5.0;
     float core = smoothstep(0.35, 1.0, 1.0 - rn);
-    tintMul = mix(vec3(1.0), mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.8, 0.5) * 2.2, core), bb);
+    tintMul = mix(vec3(1.0), mix(vec3(0.72, 0.82, 1.0), vec3(1.0, 0.76, 0.3) * 2.2, core), bb);
     sizeMul = 1.0 + 2.4 * bb * (uMode == 1 ? 0.0 : 1.0);
 
     /* Word: most of the stars draw in to spell the name; the rest dim out. */
@@ -203,9 +207,12 @@ void main(){
       X = mix(X, wx, ww);
       onWord = ww;
       vec3 ivory = vec3(1.0, 0.96, 0.88);
-      vec3 brass = vec3(1.0, 0.72, 0.28);
-      tintMul = mix(tintMul, mix(ivory, brass, tw.z), ww);
+      float sp = fract(aRnd.w * 13.0);
+      vec3 brass = sp > 0.9 ? vec3(1.0, 0.82, 0.38) : (sp > 0.45 ? vec3(0.98, 0.56, 0.04) : vec3(0.85, 0.38, 0.02));
+      tintMul = mix(tintMul, mix(ivory, brass * 0.9, tw.z), ww);
       tintMul *= mix(1.0, 0.3, uWord * (1.0 - inW));
+      /* A handful of the word's own stars are diamonds: same position, same pointer push. */
+      spark = step(1.0 - uSparkP, aRnd3.x) * step(aRnd3.y, 0.8) * ww;
     }
   }
 
@@ -229,6 +236,9 @@ void main(){
   float twinkle = 0.65 + 0.35 * sin(uTime * (1.2 + aSeed * 2.0) + aSeed * 60.0);
   gl_PointSize = clamp(aSize * sizeMul * uScale / dist, 1.0, maxSize) * twinkle;
   gl_PointSize = mix(gl_PointSize, max(gl_PointSize, 2.2), onWord);
+  float sTw = 0.5 + 0.5 * sin(uTime * (1.1 + aSeed * 0.8) + aSeed * 40.0);
+  gl_PointSize = mix(gl_PointSize, mix(34.0, 64.0, fract(aSeed * 7.3)) * uPxr * (0.55 + 0.45 * sTw), spark);
+  vSpark = spark;
 
   vColor = aColor * tintMul;
   vSeed = aSeed;
@@ -244,6 +254,7 @@ uniform int uMode;
 varying vec3 vColor;
 varying float vSeed;
 varying float vGlow;
+varying float vSpark;
 
 float hash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }
 float noise(vec2 p){
@@ -263,7 +274,17 @@ void main(){
   float d = length(c) * 2.0;
   if (d > 1.0) discard;
 
-  if (uMode == 0) {
+  if (uMode == 0 && vSpark > 0.01) {
+    vec2 q = c * 2.0;
+    float qa = abs(q.x);
+    float qb = abs(q.y);
+    float fade = pow(max(1.0 - d, 0.0), 2.0);
+    float arms = (exp(-qb * 26.0) + exp(-qa * 26.0)) * fade;
+    float core = exp(-d * d * 70.0);
+    float tw = 0.4 + 0.6 * pow(0.5 + 0.5 * sin(uTime * 1.3 + vSeed * 40.0), 2.0);
+    vec3 col = vec3(0.04, 0.9, 0.46) * (arms * 1.7) + vec3(0.7, 1.0, 0.85) * core * 1.1;
+    gl_FragColor = vec4(col * tw * vSpark, 1.0);
+  } else if (uMode == 0) {
     float core = exp(-d * d * 9.0);
     float halo = exp(-d * d * 2.2) * 0.22;
     float tw = 0.85 + 0.15 * sin(uTime * 2.5 + vSeed * 60.0);
@@ -357,8 +378,10 @@ function makeWordTexture(text: string, split: number, family: string) {
     tex.minFilter = THREE.NearestFilter;
     tex.magFilter = THREE.NearestFilter;
     tex.needsUpdate = true;
+
     return { tex, count: n > 0 ? COUNT : 0 };
 }
+
 
 function makeLayer(mode: 0 | 1 | 2, count: number, baked: Baked, alpha: number) {
     const aU = new Float32Array(count);
@@ -453,6 +476,8 @@ function makeLayer(mode: 0 | 1 | 2, count: number, baked: Baked, alpha: number) 
             uWordS: { value: 6 },
             uWordN: { value: 0 },
             uWordTex: { value: EMPTY_WORD },
+            uSparkP: { value: mode === 0 ? 90 / count : 0 },
+            uPxr: { value: 1 },
             uMouse: { value: new THREE.Vector2(9, 9) },
             uAspect: { value: 1.6 },
             uTanHalf: { value: 0.52 },
@@ -539,7 +564,7 @@ function place(g: THREE.Object3D, camera: THREE.Camera, x: number, y: number, d:
 
 const ORBITS = [
     { r: 1.15, s: 0.16, color: '#d6cfc0', metal: 0.1, rough: 0.85, speed: 0.55 },
-    { r: 1.85, s: 0.24, color: '#C9A24D', metal: 0.9, rough: 0.3, speed: 0.38 },
+    { r: 1.85, s: 0.24, color: '#F2B91B', metal: 1, rough: 0.2, speed: 0.38 },
     { r: 2.6, s: 0.3, color: '#6f8798', metal: 0.2, rough: 0.7, speed: 0.26 },
     { r: 3.35, s: 0.2, color: '#ece5d6', metal: 0.1, rough: 0.8, speed: 0.18 },
 ];
@@ -693,7 +718,7 @@ function Portals({ state }: { state: HomeState }) {
                 >
                     <mesh>
                         <torusGeometry args={[1, 0.05, 32, 160]} />
-                        <meshStandardMaterial color={BRASS} metalness={1} roughness={0.22} />
+                        <meshStandardMaterial color={BRASS} metalness={1} roughness={0.16} />
                     </mesh>
                     <mesh position={[0, 0, -0.02]}>
                         <circleGeometry args={[0.95, 80]} />
@@ -729,7 +754,7 @@ function buildSky(key: string, glow: THREE.Texture): SkyLayer {
 
     const lineGeo = new THREE.BufferGeometry();
     lineGeo.setAttribute('position', new THREE.Float32BufferAttribute(linePts, 3));
-    const lineMat = new THREE.LineBasicMaterial({ color: '#C9A24D', transparent: true, opacity: 0, depthWrite: false });
+    const lineMat = new THREE.LineBasicMaterial({ color: '#F2B91B', transparent: true, opacity: 0, depthWrite: false });
     root.add(new THREE.LineSegments(lineGeo, lineMat));
 
     const starGeo = new THREE.BufferGeometry();
@@ -944,6 +969,7 @@ function Galaxy({ state }: { state: HomeState }) {
             u.uAspect.value = cam.aspect;
             u.uTanHalf.value = tanHalf;
             u.uInter.value = ms.inter;
+            u.uPxr.value = gl.getPixelRatio();
         }
         /* The dust lane darkens as the galaxy opens. */
         (layers.dust.material as THREE.ShaderMaterial).uniforms.uAlpha.value = 0.07 + 0.1 * burst.current * (1 - word.current);

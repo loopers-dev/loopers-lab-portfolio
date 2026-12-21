@@ -33,7 +33,7 @@ export function Logo({ className = '', onClick, showText = true }: LogoProps) {
             </svg>
             {showText && (
                 <div className="text-xl sm:text-2xl md:text-[28px] font-semibold tracking-tight whitespace-nowrap text-foreground flex items-center leading-none" style={{ fontFamily: 'var(--font-display), var(--font-inter), sans-serif' }}>
-                    Loopers&nbsp;<span style={{ color: 'var(--accent-primary)' }}>Lab</span>
+                    Loopers&nbsp;<span style={{ backgroundImage: 'linear-gradient(100deg, #FFD24A 0%, #FFF0A0 38%, #F7C62B 68%, #E8A912 100%)', WebkitBackgroundClip: 'text', backgroundClip: 'text', color: 'transparent' }}>Lab</span>
                 </div>
             )}
         </div>

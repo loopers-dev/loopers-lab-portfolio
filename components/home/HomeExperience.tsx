@@ -484,7 +484,7 @@ export default function HomeExperience() {
                                 <p>
                                     {t('footer.tagline')}
                                     <br />
-                                    <span className="hx-foot-accent">{t('footer.builtForTime')}</span>
+                                    <span className="hx-foot-accent hx-gold">{t('footer.builtForTime')}</span>
                                 </p>
                             </div>
                             <nav aria-label={t('footer.navigate')}>
@@ -509,7 +509,7 @@ export default function HomeExperience() {
             </section>
 
             <style>{`
-.hx-root{--ground:#0A0A0B;--ink:#F4EFE6;--muted:#A39E94;--brass:#C9A24D;--line:#2a2a2d;position:relative;color:var(--ink);font-family:var(--font-inter),system-ui,sans-serif}
+.hx-root{--ground:#0A0A0B;--ink:#F4EFE6;--muted:#A39E94;--brass:#F2B91B;--metal:linear-gradient(115deg,#B77A06 0%,#F6C12C 26%,#FFF0A0 42%,#F2B91B 58%,#C98A08 100%);--line:#2a2a2d;position:relative;color:var(--ink);font-family:var(--font-inter),system-ui,sans-serif}
 .hx-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
 .hx-wrap{position:relative;z-index:1;width:min(1200px,100% - 48px);margin-inline:auto}
 .hx-sec{position:relative;z-index:1;min-height:100svh;display:flex;align-items:center;padding:120px 0}
@@ -537,7 +537,7 @@ export default function HomeExperience() {
 .hx-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
 .hx-btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:500;font-size:.98rem;transition:transform .2s,background .2s,border-color .2s}
 .hx-btn:active{transform:translateY(1px) scale(.99)}
-.hx-btn-solid{background:var(--brass);color:#16110a}
+.hx-btn-solid{background:var(--metal);color:#1a1204;box-shadow:inset 0 1px 0 rgba(255,246,200,.55),inset 0 -1px 0 rgba(90,60,5,.35),0 6px 22px rgba(242,185,27,.18)}
 .hx-btn-solid:hover{background:#d9b660}
 .hx-btn-line{border:1px solid #4a4a4e;color:var(--ink)}
 .hx-btn-line:hover{border-color:var(--ink)}
@@ -554,7 +554,7 @@ export default function HomeExperience() {
 .hx-xr-field{display:grid;gap:8px;font-size:.85rem;color:var(--muted)}
 .hx-xr-input{height:44px;border:1px solid #3a3a3e;border-radius:8px;background:#17171a}
 .hx-xr-tall{height:96px}
-.hx-xr-btn{height:48px;display:grid;place-items:center;border-radius:999px;background:var(--brass);color:#16110a;font-weight:600}
+.hx-xr-btn{height:48px;display:grid;place-items:center;border-radius:999px;background:var(--metal);color:#1a1204;font-weight:600;box-shadow:inset 0 1px 0 rgba(255,246,200,.55),inset 0 -1px 0 rgba(90,60,5,.35)}
 .hx-xr-wire{background:#0c1114;opacity:var(--on);-webkit-mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 96%,transparent);mask-image:radial-gradient(circle 130px at var(--x) var(--y),#000 96%,transparent)}
 .hx-xr-wire *{background:transparent!important;color:#7fb4c4!important;border-color:#7fb4c4!important;border-style:dashed!important}
 .hx-xr-code{background:#08090a;opacity:var(--on);font:12.5px/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:#9fd0a8;white-space:pre;overflow:hidden;-webkit-mask-image:radial-gradient(circle 64px at var(--x) var(--y),#000 96%,transparent);mask-image:radial-gradient(circle 64px at var(--x) var(--y),#000 96%,transparent)}
@@ -598,7 +598,9 @@ export default function HomeExperience() {
 .hx-foot{opacity:0;padding:26px 0 20px;border-top:1px solid rgba(243,235,221,.12);text-shadow:0 1px 12px #000}
 .hx-foot-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:40px;align-items:start}
 .hx-foot-brand p{margin-top:14px;max-width:30ch;font-size:.92rem;line-height:1.55;color:#cfc9bd}
+.hx-foot span{text-shadow:none}
 .hx-foot-accent{color:var(--brass)}
+.hx-root .hx-gold{background:linear-gradient(100deg, #FFD24A 0%, #FFF0A0 38%, #F7C62B 68%, #E8A912 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hx-foot-h{font-size:.8rem;font-weight:500;letter-spacing:.02em;color:#a7a196;margin-bottom:12px}
 .hx-foot ul{list-style:none;display:grid;gap:8px}
 .hx-foot a{color:#e6e0d4;font-size:.95rem;transition:color .2s}
