@@ -35,7 +35,7 @@ export default function Header() {
     const [mounted, setMounted] = useState(false);
     const pathname = usePathname();
     const navigate = useRouter();
-    const { cycleColorTheme, mode, toggleMode } = useTheme();
+    const { mode, toggleMode } = useTheme();
     const { language, setLanguage, t } = useLanguage();
     const isMobileMenuOpen = mobileMenuRoute === pathname;
 
@@ -174,6 +174,9 @@ export default function Header() {
                     box-shadow: none;
                     transition: background 0.3s ease, backdrop-filter 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
                 }
+                @media (max-width: 767px) {
+                    .nav-inner { padding: 12px 8px; }
+                }
                 .nav-inner.nav-scrolled {
                     background: rgba(255, 255, 255, 0.12);
                     backdrop-filter: blur(12px);
@@ -214,7 +217,7 @@ export default function Header() {
                     >
                         <div className="flex items-center justify-between">
                             {/* Logo */}
-                            <Link aria-label="Loopers Lab home" href="/" className="flex items-center gap-3 group" onClick={(e) => { e.preventDefault(); cycleColorTheme(); navigate.push('/'); }}>
+                            <Link aria-label="Loopers Lab home" href="/" className="flex items-center gap-3 group">
                                 <motion.div
                                     className="relative flex items-center"
                                     whileHover={{ scale: 1.02 }}

@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loopers Lab — Brand Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --canvas:#100b18; --base:#0B0612; --card:#130c1e; --line:#2b2140;
+  --ink:#F6F0E4; --fog:#9a90ac; --ivory:#F3EBDD;
+  --gold:#D4AF37; --royal:#5B2BB0; --emerald:#0F6B52;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--canvas);color:var(--ink);font-family:var(--display);min-height:100vh;display:grid;place-items:center;padding:24px}
+.board{width:min(100%,1600px);aspect-ratio:16/10;display:grid;grid-template-columns:1.25fr 1fr 1.25fr;grid-template-rows:repeat(3,1fr);gap:14px}
+.p{position:relative;background:var(--base);border:1px solid var(--line);border-radius:6px;overflow:hidden;padding:clamp(12px,1.6vw,26px);display:flex;flex-direction:column}
+.lbl{position:absolute;left:clamp(12px,1.6vw,26px);bottom:10px;font:400 clamp(7px,.62vw,10px)/1 var(--mono);letter-spacing:.14em;color:var(--fog);text-transform:uppercase}
+.num{position:absolute;right:clamp(12px,1.6vw,26px);bottom:10px;font:400 clamp(7px,.62vw,10px)/1 var(--mono);color:#555}
+.mono{font-family:var(--mono)}
+svg.mk{display:block}
+.center{align-items:center;justify-content:center}
+
+/* 1 cover */
+.cover{grid-column:1;grid-row:1;background:radial-gradient(ellipse at 30% 40%,rgba(91,43,176,.38),transparent 62%),var(--base)}
+.cover .lock{display:flex;align-items:center;gap:clamp(14px,1.8vw,30px)}
+.cover .lock svg{width:clamp(70px,9vw,150px);color:var(--ink)}
+.word{font-weight:700;letter-spacing:-.04em;line-height:.9;font-size:clamp(34px,5vw,84px)}
+.word small{display:block;font:500 clamp(8px,.8vw,13px)/1 var(--mono);letter-spacing:.5em;color:var(--gold);margin-top:.9em;text-transform:uppercase}
+
+/* 2 construction */
+.cons{grid-column:2;grid-row:1}
+.cons svg{width:100%;height:100%}
+
+/* 3 browser */
+.web{grid-column:3;grid-row:1;padding:0}
+.bar{height:clamp(22px,2.2vw,34px);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:6px;padding:0 12px;background:#0f0f11}
+.bar i{width:7px;height:7px;border-radius:50%;background:#2c2c30}
+.bar span{margin-left:12px;flex:1;max-width:60%;background:#18181b;border-radius:99px;font:400 clamp(7px,.7vw,11px)/1 var(--mono);color:var(--fog);padding:6px 12px}
+.site{flex:1;padding:clamp(12px,1.6vw,26px);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse at 80% 100%,rgba(91,43,176,.45),transparent 58%)}
+.nav{display:flex;justify-content:space-between;align-items:center;font:500 clamp(7px,.7vw,11px) var(--mono);color:var(--fog)}
+.nav b{display:flex;align-items:center;gap:6px;color:var(--ink);font-family:var(--display);font-size:clamp(10px,1vw,15px);letter-spacing:-.02em}
+.nav b svg{width:clamp(12px,1.2vw,18px)}
+.h1{font-weight:700;letter-spacing:-.04em;line-height:.95;font-size:clamp(20px,2.9vw,48px)}
+.h1 em{font-style:normal;color:var(--gold)}
+.btn{width:max-content;background:var(--gold);color:#0B0612;font:600 clamp(8px,.8vw,13px) var(--display);padding:.8em 1.4em;border-radius:99px;margin-top:1em}
+
+/* 4 tagline */
+.tag{grid-column:1;grid-row:2;justify-content:center}
+.tag h2{font-weight:700;letter-spacing:-.045em;line-height:.92;font-size:clamp(28px,4.2vw,72px)}
+.tag h2 span{color:var(--gold)}
+.tag p{margin-top:1.2em;font:400 clamp(8px,.75vw,12px)/1.6 var(--mono);color:var(--fog);max-width:34ch}
+
+/* 5 color */
+.col{grid-column:2;grid-row:2;padding:0;flex-direction:row}
+.sw{flex:1 1 0;min-width:0;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(8px,1vw,16px);font:400 clamp(7px,.65vw,10px)/1.5 var(--mono)}
+.sw b{display:block;font:600 clamp(10px,1vw,16px) var(--display);letter-spacing:-.02em;margin-bottom:.3em}
+.sw.w{flex:1.1 1 0}
+
+/* 6 type */
+.type{grid-column:3;grid-row:2;justify-content:space-between}
+.type .aa{font-weight:700;letter-spacing:-.05em;line-height:.8;font-size:clamp(60px,9vw,150px)}
+.type .aa span{color:var(--gold)}
+.type .row{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.type .sp{font:400 clamp(8px,.8vw,13px)/1.7 var(--mono);color:var(--fog)}
+.type .sp b{color:var(--ink);font-weight:500}
+.type .alpha{font-weight:600;letter-spacing:-.02em;font-size:clamp(11px,1.15vw,19px);line-height:1.4;color:var(--ink);margin-bottom:16px}
+
+/* 7 physical */
+.phys{grid-column:1;grid-row:3;background:#1b1b1e}
+.card{position:absolute;border-radius:8px;box-shadow:0 24px 50px rgba(0,0,0,.55);aspect-ratio:1.75/1;width:42%;padding:clamp(8px,1.1vw,18px);display:flex;flex-direction:column;justify-content:space-between}
+.card.a{background:var(--base);border:1px solid #333;left:9%;top:16%;transform:rotate(-6deg)}
+.card.a svg{width:clamp(22px,3vw,48px);color:var(--ink)}
+.card.b{background:var(--ivory);color:#0B0612;right:9%;top:30%;transform:rotate(4deg)}
+.card.b svg{width:clamp(14px,1.6vw,26px);color:#0B0612}
+.card .n{font:600 clamp(9px,1.1vw,17px) var(--display);letter-spacing:-.02em}
+.card .m{font:400 clamp(6px,.6vw,9px)/1.6 var(--mono);opacity:.65}
+
+/* 8 image */
+.img{grid-column:2;grid-row:3;padding:0;background:#000}
+.img .ph{position:absolute;left:50%;top:50%;height:60%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 34% 30%,#fff 0,#c8c8c8 16%,#666 42%,#161616 72%,#000 100%)}
+.img .tint{position:absolute;inset:0;background:linear-gradient(160deg,#7C3AED,#1a0838 70%);mix-blend-mode:multiply}
+.img .dots{position:absolute;inset:0;background-image:radial-gradient(rgba(11,11,12,.95) 1.2px,transparent 1.7px);background-size:5px 5px}
+.img .cap{position:absolute;left:clamp(12px,1.6vw,26px);top:clamp(12px,1.6vw,26px);right:clamp(12px,1.6vw,26px);display:flex;justify-content:space-between;font:400 clamp(7px,.7vw,11px) var(--mono);color:#fff;letter-spacing:.1em;text-transform:uppercase}
+.img .ring{position:absolute;left:50%;top:50%;height:80%;aspect-ratio:1;border:1px solid rgba(255,255,255,.55);border-radius:50%;transform:translate(-50%,-50%)}
+.img .ring::after{content:"";position:absolute;right:11%;bottom:11%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(212,175,55,.3)}
+
+/* 9 system */
+.sys{grid-column:3;grid-row:3;gap:12px;justify-content:center}
+.term{background:#08050d;border:1px solid var(--line);border-radius:6px;padding:clamp(10px,1.2vw,20px);font:400 clamp(8px,.85vw,13px)/1.9 var(--mono);color:#b8b8be}
+.term .g{color:#3ccf9b}.term .r{color:var(--gold)}.term .d{color:#666}
+.term .cur{display:inline-block;width:.55em;height:1em;background:var(--gold);vertical-align:-.15em}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font:500 clamp(7px,.72vw,11px) var(--mono);padding:.7em 1.1em;border-radius:99px;border:1px solid var(--line);color:var(--fog)}
+.chip.on{background:var(--gold);border-color:var(--gold);color:#0B0612}
+.chip.dot::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--gold);margin-right:.7em}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- Loopers mark: heavy L = the build; hairline return = the loop that keeps running; red node = the handoff that never ends -->
+    <symbol id="mark" viewBox="0 0 100 100">
+      <path d="M24 18V76H82" fill="none" stroke="currentColor" stroke-width="14" stroke-linejoin="miter"/>
+      <path d="M82 76V18H24" fill="none" stroke="currentColor" stroke-width="2.5"/>
+      <circle cx="82" cy="18" r="7" fill="#D4AF37"/>
+    </symbol>
+  </defs>
+</svg>
+
+<main class="board">
+
+  <!-- 1 Logo cover -->
+  <section class="p cover center">
+    <div class="lock">
+      <svg class="mk" viewBox="0 0 100 100"><use href="#mark"/></svg>
+      <div class="word">loopers<small>Lab</small></div>
+    </div>
+    <span class="lbl">01 · Logo</span><span class="num">01</span>
+  </section>
+
+  <!-- 2 Construction -->
+  <section class="p cons">
+    <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <g stroke="#2a2a2d" stroke-width="1">
+        <path d="M0 150H400M200 0V300"/>
+        <path d="M100 30V270M300 30V270M60 60H340M60 240H340" stroke-dasharray="3 5"/>
+      </g>
+      <g transform="translate(80 30) scale(2.4)" color="#FAFAFA">
+        <use href="#mark" width="100" height="100"/>
+      </g>
+      <g fill="none" stroke="#D4AF37" stroke-width="1" stroke-dasharray="4 4">
+        <circle cx="277.6" cy="73.2" r="26"/>
+      </g>
+      <g font-family="JetBrains Mono, monospace" font-size="9" fill="#888890" letter-spacing="1">
+        <text x="300" y="52">NODE · HANDOFF</text>
+        <text x="20" y="258">L · BUILD (14)</text>
+        <text x="20" y="272">LOOP · SUPPORT (2.5)</text>
+      </g>
+      <path d="M137.6 73.2L90 73.2" stroke="#D4AF37" stroke-width="0" />
+    </svg>
+    <span class="lbl">02 · Construction</span><span class="num">02</span>
+  </section>
+
+  <!-- 3 Browser -->
+  <section class="p web">
+    <div class="bar"><i></i><i></i><i></i><span>loopers.studio</span></div>
+    <div class="site">
+      <div class="nav"><b><svg viewBox="0 0 100 100" style="color:#fff"><use href="#mark"/></svg>loopers</b><span>Services &nbsp; Work &nbsp; Process &nbsp; Contact</span></div>
+      <div>
+        <div class="h1">Systems,<br>not <em>pages.</em></div>
+        <div class="btn">Start a project</div>
+      </div>
+    </div>
+    <span class="lbl" style="left:auto;right:56px;bottom:10px">03 · Digital</span><span class="num">03</span>
+  </section>
+
+  <!-- 4 Tagline -->
+  <section class="p tag">
+    <h2>Systems,<br>not <span>pages.</span></h2>
+    <p>Design. Build. Deploy. Stay. We remain in the loop after launch.</p>
+    <span class="lbl">04 · Essence</span><span class="num">04</span>
+  </section>
+
+  <!-- 5 Color -->
+  <section class="p col">
+    <div class="sw w" style="background:#0B0612;border-right:1px solid var(--line)"><b>Midnight</b>#0B0612<br>Base · 60%<br><br><span style="color:#6b5d86">05 · COLOUR</span></div>
+    <div class="sw" style="background:#5B2BB0"><b>Royal Purple</b>#5B2BB0<br>Secondary · 20%</div>
+    <div class="sw" style="background:#D4AF37;color:#0B0612"><b>Imperial Gold</b>#D4AF37<br>Accent · 10%</div>
+    <div class="sw" style="background:#0F6B52"><b>Emerald</b>#0F6B52<br>Support · 5%</div>
+    <div class="sw" style="background:#F3EBDD;color:#0B0612"><b>Ivory</b>#F3EBDD<br>Print · 5%</div>
+    <span class="lbl" style="left:auto;right:10px;display:none">05</span>
+  </section>
+
+  <!-- 6 Typography -->
+  <section class="p type">
+    <div class="aa">Aa<span>.</span></div>
+    <div>
+      <div class="alpha">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz 0123456789</div>
+      <div class="row">
+        <div class="sp"><b>Bricolage Grotesque</b> · Display, 700, tracking −4%</div>
+        <div class="sp" style="text-align:right"><b>JetBrains Mono</b> · Labels, code</div>
+      </div>
+    </div>
+    <span class="lbl" style="bottom:10px;display:none">06</span><span class="num">06</span>
+  </section>
+
+  <!-- 7 Physical -->
+  <section class="p phys">
+    <div class="card a">
+      <svg viewBox="0 0 100 100"><use href="#mark"/></svg>
+      <div class="m">loopers.studio</div>
+    </div>
+    <div class="card b">
+      <div>
+        <svg viewBox="0 0 100 100"><use href="#mark"/></svg>
+      </div>
+      <div><div class="n">Your Name</div><div class="m">Systems Architect<br>hello@loopers.studio</div></div>
+    </div>
+    <span class="lbl">07 · Print</span><span class="num">07</span>
+  </section>
+
+  <!-- 8 Image direction -->
+  <section class="p img">
+    <div class="ph"></div><div class="tint"></div><div class="dots"></div><div class="ring"></div>
+    <div class="cap"><span>Signal / Orbit</span><span>Halftone · Royal</span></div>
+    <span class="lbl" style="color:#fff">08 · Image</span><span class="num" style="color:#fff">08</span>
+  </section>
+
+  <!-- 9 System detail -->
+  <section class="p sys">
+    <div class="term">
+      <span class="d">$</span> loop deploy --monitor<br>
+      <span class="g">✓</span> tokens synced<br>
+      <span class="g">✓</span> pipeline live · 3 regions<br>
+      <span class="r">●</span> watching · uptime 99.98%<span class="cur"></span>
+    </div>
+    <div class="chips">
+      <span class="chip on">Design</span><span class="chip">Build</span><span class="chip">Deploy</span><span class="chip dot">Support</span>
+    </div>
+    <span class="lbl">09 · System</span><span class="num">09</span>
+  </section>
+
+</main>
+</body>
+</html>

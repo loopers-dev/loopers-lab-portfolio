@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Inter } from 'next/font/google';
+import { Geist, Bricolage_Grotesque } from 'next/font/google';
 import type { ReactNode } from 'react';
 import './globals.css';
 import ClientProviders from '@/components/ClientProviders';
@@ -11,11 +11,17 @@ import {
     siteConfig,
 } from '@/lib/seo';
 
-const inter = Inter({
+const inter = Geist({
     subsets: ['latin'],
-    weight: ['300', '400', '500', '600', '700', '800', '900'],
     display: 'swap',
     variable: '--font-inter',
+});
+
+const display = Bricolage_Grotesque({
+    subsets: ['latin', 'vietnamese'],
+    weight: ['500', '600', '700'],
+    display: 'swap',
+    variable: '--font-display',
 });
 
 export const metadata: Metadata = {
@@ -38,9 +44,9 @@ export const metadata: Metadata = {
         telephone: false,
     },
     icons: {
-        icon: '/logo-4.svg',
-        shortcut: '/logo-4.svg',
-        apple: '/logo-4.svg',
+        icon: '/icon.svg',
+        shortcut: '/icon.svg',
+        apple: '/icon.svg',
     },
     robots: {
         index: true,
@@ -91,7 +97,7 @@ export default function RootLayout({
     return (
         <html
             lang="en"
-            className={`${inter.variable} relative`}
+            className={`${inter.variable} ${display.variable} relative`}
             data-scroll-behavior="smooth"
             suppressHydrationWarning
         >

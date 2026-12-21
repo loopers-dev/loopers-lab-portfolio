@@ -4,7 +4,6 @@ import { LoadingProvider } from '@/context/LoadingContext';
 import { ThemeProvider } from '@/context/ThemeContext';
 import { LanguageProvider } from '@/context/LanguageContext';
 // import SplitReveal from '@/components/SplitReveal';
-import TopGlowOverlay from '@/components/TopGlowOverlay';
 
 export default function ClientProviders({ children }: { children: React.ReactNode }) {
     return (
@@ -12,7 +11,6 @@ export default function ClientProviders({ children }: { children: React.ReactNod
             <LoadingProvider>
                 <ThemeProvider>
                     {/* <SplitReveal> */}
-                    <TopGlowOverlay />
                     {children}
                     {/* </SplitReveal> */}
                 </ThemeProvider>

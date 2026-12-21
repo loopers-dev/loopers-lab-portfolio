@@ -7,13 +7,13 @@
 /* ===== BASE LAYER ===== */
 @layer base {
   :root {
-    --color-primary: var(--accent-primary, #ff4444);
+    --color-primary: var(--accent-primary, #C9A24D);
     --color-primary-foreground: #ffffff;
-    --color-secondary: var(--accent-secondary, #8b5cf6);
+    --color-secondary: var(--accent-secondary, #8F7A4B);
     --color-secondary-foreground: #ffffff;
     --color-accent: #22d3ee;
     --color-accent-foreground: #ffffff;
-    --color-background: #0B0B0C;
+    --color-background: #0A0A0B;
     --color-foreground: #fafafa;
     --color-muted: #1a1a1a;
     --color-muted-foreground: #888888;
@@ -25,12 +25,12 @@
     --color-foreground-rgb: 250, 250, 250;
     
     /* Default theme colors (red) */
-    --accent-primary: #ff4444;
-    --accent-secondary: #ff6b6b;
-    --accent-tertiary: #8b5cf6;
-    --accent-gradient: linear-gradient(135deg, #ff4444, #ff6b6b, #8b5cf6);
-    --accent-glow: 0 0 40px rgba(255, 68, 68, 0.4);
-    --gradient-radial: radial-gradient(ellipse at center, rgba(255, 68, 68, 0.2) 0%, transparent 70%);
+    --accent-primary: #C9A24D;
+    --accent-secondary: #E0C37A;
+    --accent-tertiary: #8F7A4B;
+    --accent-gradient: linear-gradient(135deg, #C9A24D, #E0C37A, #8F7A4B);
+    --accent-glow: 0 0 40px rgba(201, 162, 77, 0.4);
+    --gradient-radial: radial-gradient(ellipse at center, rgba(201, 162, 77, 0.2) 0%, transparent 70%);
   }
 
   /* Dark theme deck vars (default) */
@@ -70,12 +70,12 @@
 
   /* Red Theme (default) */
   [data-color-theme="red"] {
-    --accent-primary: #ff4444;
-    --accent-secondary: #ff6b6b;
-    --accent-tertiary: #8b5cf6;
-    --accent-gradient: linear-gradient(135deg, #ff4444, #ff6b6b, #8b5cf6);
-    --accent-glow: 0 0 40px rgba(255, 68, 68, 0.4);
-    --gradient-radial: radial-gradient(ellipse at center, rgba(255, 68, 68, 0.2) 0%, transparent 70%);
+    --accent-primary: #C9A24D;
+    --accent-secondary: #E0C37A;
+    --accent-tertiary: #8F7A4B;
+    --accent-gradient: linear-gradient(135deg, #C9A24D, #E0C37A, #8F7A4B);
+    --accent-glow: 0 0 40px rgba(201, 162, 77, 0.4);
+    --gradient-radial: radial-gradient(ellipse at center, rgba(201, 162, 77, 0.2) 0%, transparent 70%);
   }
 
   /* Cyan Theme */
@@ -129,7 +129,7 @@
   }
 
   body {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     background-color: var(--color-background);
     color: var(--color-foreground);
     -webkit-font-smoothing: antialiased;
@@ -138,13 +138,13 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-inter), system-ui, sans-serif;
     font-weight: 800;
     letter-spacing: -0.02em;
   }
 
   ::selection {
-    background-color: rgba(255, 68, 68, 0.3);
+    background-color: rgba(201, 162, 77, 0.3);
     color: #fafafa;
   }
 
@@ -154,7 +154,7 @@
   ::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.3); }
 
   :focus-visible {
-    outline: 2px solid var(--accent-primary, #ff4444);
+    outline: 2px solid var(--accent-primary, #C9A24D);
     outline-offset: 2px;
   }
 }
@@ -162,19 +162,19 @@
 /* ===== COMPONENT LAYER ===== */
 @layer components {
   .gradient-text {
-    background: var(--accent-gradient, linear-gradient(135deg, #ff4444 0%, #ff6b6b 25%, #c44dff 75%, #8b5cf6 100%));
+    background: var(--accent-gradient, linear-gradient(135deg, #C9A24D 0%, #E0C37A 25%, #B08D3E 75%, #8F7A4B 100%));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
   }
 
   .glow-text {
-    text-shadow: 0 0 20px rgba(255, 68, 68, 0.5), 0 0 40px rgba(255, 68, 68, 0.3);
+    text-shadow: 0 0 20px rgba(201, 162, 77, 0.5), 0 0 40px rgba(201, 162, 77, 0.3);
   }
 
   .glow-red,
   .glow-primary {
-    box-shadow: var(--accent-glow, 0 0 20px rgba(255, 68, 68, 0.4));
+    box-shadow: var(--accent-glow, 0 0 20px rgba(201, 162, 77, 0.4));
   }
 
   .glow-purple {
@@ -200,17 +200,17 @@
   }
 
   .glow-bg-red {
-    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-primary, #ff4444) 15%, transparent) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-primary, #C9A24D) 15%, transparent) 0%, transparent 70%);
   }
 
   .glow-bg-purple {
-    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-tertiary, #8b5cf6) 15%, transparent) 0%, transparent 70%);
+    background: radial-gradient(ellipse at 50% 50%, color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 15%, transparent) 0%, transparent 70%);
   }
 
   .glow-bg-mixed {
     background:
-      radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--accent-primary, #ff4444) 10%, transparent) 0%, transparent 50%),
-      radial-gradient(ellipse at 80% 70%, color-mix(in srgb, var(--accent-tertiary, #8b5cf6) 10%, transparent) 0%, transparent 50%);
+      radial-gradient(ellipse at 20% 30%, color-mix(in srgb, var(--accent-primary, #C9A24D) 10%, transparent) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 10%, transparent) 0%, transparent 50%);
   }
 
   .hex-pattern {
@@ -227,7 +227,7 @@
     inset: 0;
     border-radius: inherit;
     padding: 1px;
-    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary, #ff4444) 50%, transparent), color-mix(in srgb, var(--accent-tertiary, #8b5cf6) 50%, transparent));
+    background: linear-gradient(135deg, color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 50%, transparent));
     -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: xor;
@@ -235,16 +235,16 @@
   }
 
   .card-glow:hover {
-    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-primary, #ff4444) 15%, transparent), 0 0 60px color-mix(in srgb, var(--accent-tertiary, #8b5cf6) 10%, transparent);
+    box-shadow: 0 0 30px color-mix(in srgb, var(--accent-primary, #C9A24D) 15%, transparent), 0 0 60px color-mix(in srgb, var(--accent-tertiary, #8F7A4B) 10%, transparent);
   }
 
   .btn-glow:hover {
-    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary, #ff4444) 50%, transparent), 0 0 40px color-mix(in srgb, var(--accent-primary, #ff4444) 30%, transparent);
+    box-shadow: 0 0 20px color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), 0 0 40px color-mix(in srgb, var(--accent-primary, #C9A24D) 30%, transparent);
   }
 
   .line-glow {
     height: 1px;
-    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-primary, #ff4444) 50%, transparent), transparent);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent-primary, #C9A24D) 50%, transparent), transparent);
   }
 
   /* NOTE: text-primary, text-secondary, bg-primary etc. are generated by Tailwind
@@ -301,4 +301,36 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Brass is too pale on white: darker value in light mode */
+[data-theme="light"][data-color-theme="red"] {
+  --accent-primary: #8A6A1F;
+  --accent-secondary: #A98630;
+  --accent-tertiary: #6E5A2E;
+  --accent-gradient: linear-gradient(135deg, #8A6A1F, #A98630, #6E5A2E);
+  --accent-glow: 0 0 40px rgba(138, 106, 31, 0.25);
+}
+
+/* Immersive pages (home) are always dark, whatever the site theme */
+.force-dark {
+  --color-background: #0A0A0B;
+  --color-background-rgb: 10, 10, 11;
+  --color-foreground: #F4EFE6;
+  --color-foreground-rgb: 244, 239, 230;
+  --color-muted: #1a1a1a;
+  --color-muted-foreground: #A39E94;
+  --color-card: #111111;
+  --color-card-foreground: #F4EFE6;
+  --color-border: #2a2a2a;
+  --accent-primary: #C9A24D;
+  --accent-secondary: #E0C37A;
+  --accent-tertiary: #8F7A4B;
+  background: #0A0A0B;
+  color: #F4EFE6;
+}
+.force-dark footer {
+  position: relative;
+  z-index: 10;
+  background: #0A0A0B;
 }

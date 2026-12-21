@@ -21,7 +21,7 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined)
 
 // Available color themes
 const COLOR_THEMES: ColorTheme[] = [
-    { name: 'red', label: 'Ruby Red', emoji: '🔴' },
+    { name: 'red', label: 'Brass', emoji: '' },
     { name: 'cyan', label: 'Cyan Blue', emoji: '💎' },
     { name: 'purple', label: 'Royal Purple', emoji: '💜' },
     { name: 'green', label: 'Emerald Green', emoji: '💚' },
@@ -35,10 +35,8 @@ const getInitialColorTheme = () => {
         return DEFAULT_COLOR_THEME
     }
 
-    const savedTheme = window.localStorage.getItem('colorTheme')
-    const isValidTheme = COLOR_THEMES.some(theme => theme.name === savedTheme)
-
-    return isValidTheme && savedTheme ? savedTheme : DEFAULT_COLOR_THEME
+    // One brand palette: ignore any colour theme saved by older versions of the site
+    return DEFAULT_COLOR_THEME
 }
 
 const getInitialMode = (): 'light' | 'dark' => {
