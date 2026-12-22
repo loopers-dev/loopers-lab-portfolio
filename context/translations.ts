@@ -366,6 +366,9 @@ export const translations = {
                 homesley: {
                     description: "A practice site for a general and cosmetic dental office in Lenoir, NC, with the dentists, services, insurance and first-visit information, and a one-tap call and appointment request on every screen.",
                 },
+                gialai: {
+                    description: "A public-sector site for the Gia Lai Innovation Centre, covering its innovation programmes, UAV, GIS and 3D-survey solutions, featured projects, news and careers, with an automated house-numbering map on the home screen.",
+                },
                 selecttech: {
                     description: "AI-powered IT solutions and cybersecurity platform for a 23-year-old NC-based MSP, covering compliance management, managed IT services, device repair, and network infrastructure.",
                     challenge: "Consolidating a wide service portfolio — FTC Safeguards, PCI, HIPAA compliance, device repair, and network infrastructure — into a single, structured web presence.",
@@ -738,6 +741,9 @@ export const translations = {
                 },
                 homesley: {
                     description: "Website cho phòng nha khoa tổng quát và thẩm mỹ tại Lenoir, NC, gồm thông tin bác sĩ, dịch vụ, bảo hiểm và lần khám đầu tiên, với nút gọi và đặt lịch chỉ một chạm trên mọi màn hình.",
+                },
+                gialai: {
+                    description: "Website cho Trung tâm Đổi mới Sáng tạo Gia Lai, gồm các chương trình đổi mới, giải pháp UAV, GIS và bay quét 3D, dự án tiêu biểu, tin tức và tuyển dụng, với bản đồ đánh số nhà tự động ngay màn hình đầu.",
                 },
                 selecttech: {
                     description: "Giải pháp CNTT & nền tảng an ninh mạng hỗ trợ bởi AI cho MSP 23 năm tuổi tại Bắc Carolina — bao gồm quản lý tuân thủ, CNTT, sửa chữa thiết bị và hạ tầng.",

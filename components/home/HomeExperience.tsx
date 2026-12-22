@@ -34,6 +34,7 @@ const PROJECTS = [
     { id: 'selecttech', name: 'SelectTech Inc', key: 'selecttech' },
     { id: 'selectsecurity', name: 'Select Tech Security', key: 'selectsecurity' },
     { id: 'homesley', name: 'Homesley Dental of Lenoir', key: 'homesley' },
+    { id: 'gialai', name: 'Gia Lai Innovation Centre', key: 'gialai' },
 ];
 
 const SERVICE_KEYS = ['ux', 'building', 'hosting', 'maintenance', 'automation', 'analytics'] as const;

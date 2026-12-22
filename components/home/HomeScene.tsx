@@ -27,6 +27,7 @@ export const PROJECT_IMAGES = [
     '/showcase/selecttech/mockup.webp',
     '/showcase/selecttech-security/mockup.webp',
     '/showcase/homesley/mockup.webp',
+    '/showcase/gialai/mockup.webp',
 ];
 
 const BRASS = '#F2B91B';

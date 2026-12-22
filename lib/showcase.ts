@@ -101,4 +101,18 @@ export const SHOWCASE: ShowcaseProject[] = [
         desktop: [{"src": "/showcase/homesley/d00.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d01.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d02.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d03.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d04.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d05.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d06.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d07.webp", "w": 1600, "h": 1000}, {"src": "/showcase/homesley/d08.webp", "w": 1600, "h": 1000}],
         mobile: [{"src": "/showcase/homesley/m00.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m01.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m02.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m03.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m04.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m05.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m06.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m07.webp", "w": 600, "h": 1298}, {"src": "/showcase/homesley/m08.webp", "w": 600, "h": 1298}],
     },
+    {
+        id: "gialai",
+        name: "Gia Lai Innovation Centre",
+        url: "https://www.doimoisangtaogialai.vn/",
+        host: "doimoisangtaogialai.vn",
+        kind: { en: "Innovation centre, public sector", vi: "Trung t\u00e2m \u0111\u1ed5i m\u1edbi s\u00e1ng t\u1ea1o" },
+        fonts: "Montserrat, Be Vietnam Pro",
+        accent: "#EA1D2C",
+        palette: [{"name": "Signal red", "hex": "#EA1D2C"}, {"name": "Ink", "hex": "#09090B"}, {"name": "Slate", "hex": "#1B1B1D"}, {"name": "Cloud", "hex": "#F8FAFC"}, {"name": "White", "hex": "#FFFFFF"}],
+        mockup: "/showcase/gialai/mockup.webp",
+        board: "/showcase/gialai/board.webp",
+        desktop: [{"src": "/showcase/gialai/d00.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d01.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d02.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d03.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d04.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d05.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d06.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d07.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d08.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d09.webp", "w": 1600, "h": 1000}, {"src": "/showcase/gialai/d10.webp", "w": 1600, "h": 1000}],
+        mobile: [{"src": "/showcase/gialai/m00.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m01.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m02.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m03.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m04.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m05.webp", "w": 600, "h": 1298}, {"src": "/showcase/gialai/m06.webp", "w": 600, "h": 1298}]
+    },
 ];
