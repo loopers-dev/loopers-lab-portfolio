@@ -331,6 +331,8 @@ export default function ShowcaseFlight({ copy, descriptions, kinds, onList }: Pr
             window.scrollTo({ top: top + (i / Math.max(1, N - 1)) * span, behavior: 'smooth' });
         };
         api.current = { enter, exit, goto };
+        const fromHash = SHOWCASE.findIndex((p) => p.id === window.location.hash.slice(1));
+        if (fromHash > 0) window.setTimeout(() => goto(fromHash), 400);
 
         SHOWCASE.forEach((p, i) => {
             const stop = buildStop(p, i, (si, t) => enter(si, t));

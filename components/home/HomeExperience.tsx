@@ -193,7 +193,7 @@ export default function HomeExperience() {
     }));
 
     const openProject = useCallback((i: number) => {
-        window.location.assign(`/showcase#${PROJECTS[i].id}`);
+        window.location.assign(`/work#${PROJECTS[i].id}`);
     }, []);
 
     useEffect(() => {
@@ -444,13 +444,13 @@ export default function HomeExperience() {
                         <div className="hx-work-info">
                             <h3>{activeProject.name}</h3>
                             <p>{t(`work.projects.${activeProject.key}.description`)}</p>
-                            <Link href={`/showcase#${activeProject.id}`} className="hx-link">{t('landing.workOpen')}</Link>
+                            <Link href={`/work#${activeProject.id}`} className="hx-link">{t('landing.workOpen')}</Link>
                         </div>
                         <ul className="hx-work-links">
                             {PROJECTS.map((p) => (
-                                <li key={p.id}><Link href={`/showcase#${p.id}`}>{p.name}</Link></li>
+                                <li key={p.id}><Link href={`/work#${p.id}`}>{p.name}</Link></li>
                             ))}
-                            <li><Link href="/showcase" className="hx-link">{t('landing.workAll')}</Link></li>
+                            <li><Link href="/work" className="hx-link">{t('landing.workAll')}</Link></li>
                         </ul>
                         <p className="hx-muted hx-work-hint">{t('landing.workHint')}</p>
                     </div>
