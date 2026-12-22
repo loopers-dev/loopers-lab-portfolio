@@ -14,7 +14,7 @@ export interface HomeState {
     progress: number;
     reduced: boolean;
     /** visibility (0..1) of the sections that own a 3D object */
-    stage: { process: number; work: number; step: number; service: number; serviceActive: number; serviceLocal: number; converge: number; morph: number; burst: number; word: number; svS0: number; svS1: number; svApproach: number };
+    stage: { process: number; work: number; step: number; service: number; serviceActive: number; serviceLocal: number; converge: number; morph: number; burst: number; word: number; svS0: number; svS1: number; svApproach: number; workLocal: number };
     onHover: (i: number) => void;
     onOpen: (i: number) => void;
 }
@@ -22,7 +22,6 @@ export interface HomeState {
 export const PROJECT_IMAGES = ['/home/academix.jpg', '/home/nclake.jpg', '/home/selecttech.jpg'];
 
 const BRASS = '#F2B91B';
-const SHOW_PORTALS = false;
 
 /* ───────────────────────── The stream's path ───────────────────────── */
 
@@ -104,6 +103,11 @@ uniform float uTanHalf;
 uniform float uInter;
 uniform float uSparkP;
 uniform float uPxr;
+uniform float uPillar;
+uniform vec3 uPilC;
+uniform vec3 uPilU;
+uniform vec3 uPilA;
+uniform vec3 uPilB;
 attribute float aU;
 attribute float aR;
 attribute float aTheta;
@@ -171,6 +175,9 @@ void main(){
   float sizeMul = 1.0;
   float onWord = 0.0;
   float spark = 0.0;
+  float pillarW = 0.0;
+  float rnG = 1.0;
+  float gthG = 0.0;
 
   /* Burst: the column blows apart and settles into the Milky Way, a bright bulge with two arms
      seen at a slant across the whole screen. Dust sits in the mid-plane as the dark lane. */
@@ -181,10 +188,12 @@ void main(){
     float rr = uGalR * pow(g1, 1.9);
     rr = mix(rr, rr * 0.2, bulge);
     float rn = rr / uGalR;
+    rnG = rn;
     float arm = step(0.5, aRnd2.x);
     float armTheta = arm * 3.14159265 + rn * 5.0 + (aRnd3.x + aRnd3.y - 1.0) * 1.6;
     float discTheta = aRnd.w * 6.2831853;
     float gth = mix(discTheta, armTheta, step(0.45, aRnd2.y)) + uTime * 0.012;
+    gthG = gth;
     float lane = uMode == 1 ? 0.12 : 1.0;
     float discThick = (0.018 + 0.1 * pow(1.0 - rn, 3.0)) * uGalR;
     float thick = mix(min(discThick, rr * 0.35 + 0.15), rr * 0.8, bulge) * lane;
@@ -216,6 +225,27 @@ void main(){
     }
   }
 
+  /* Work: the galaxy's own core stars lift off the disc and stand up as the column. A star keeps
+     its colour, size and angle around the core (the same phase the disc gives it) and its radius
+     keeps the disc's concentration, so the column reads as the galaxy rising, not as a second
+     system of stars. */
+  if (uPillar > 0.0) {
+    float inP = step(aRnd3.x, 0.85 * pow(1.0 - rnG, 5.0));
+    float yn = fract(fract(aSeed * 91.7) + uTime * 0.03);
+    float ps = yn * 2.0 - 1.0;
+    float pya = abs(ps);
+    float spreadP = clamp(rnG * 5.0, 0.0, 1.0);
+    float prad = (0.09 + 1.5 * exp(-pya * 4.5)) * (0.15 + 0.85 * spreadP);
+    float pang = gthG + ps * 1.2;
+    vec3 pt = uPilC + uPilU * ps
+      + uPilA * (cos(pang) * prad + sin(ps * 3.0 + uTime * 0.4 + gthG) * 0.18 * pya)
+      + uPilB * (sin(pang) * prad + cos(ps * 2.4 - uTime * 0.3 + gthG) * 0.18 * pya);
+    float pw = smoothstep(aSeed * 0.5, aSeed * 0.5 + 0.5, uPillar) * inP * (1.0 - uWord);
+    X = mix(X, pt, pw);
+    tintMul *= mix(1.0, pow(1.0 - pya, 1.15), pw);
+    pillarW = pw;
+  }
+
   /* Pointer: the light parts around the cursor once it has started to gather. */
   if (uInter > 0.0) {
     vec4 cp = projectionMatrix * viewMatrix * vec4(X, 1.0);
@@ -242,7 +272,7 @@ void main(){
 
   vColor = aColor * tintMul;
   vSeed = aSeed;
-  vGlow = (1.0 - aR) * (0.55 + 0.75 * w / 2.15);
+  vGlow = mix((1.0 - aR) * (0.55 + 0.75 * w / 2.15), 1.0, pillarW * 0.6);
 }
 `;
 
@@ -478,6 +508,11 @@ function makeLayer(mode: 0 | 1 | 2, count: number, baked: Baked, alpha: number) 
             uWordTex: { value: EMPTY_WORD },
             uSparkP: { value: mode === 0 ? 90 / count : 0 },
             uPxr: { value: 1 },
+            uPillar: { value: 0 },
+            uPilC: { value: new THREE.Vector3() },
+            uPilU: { value: new THREE.Vector3(0, 1, 0) },
+            uPilA: { value: new THREE.Vector3(1, 0, 0) },
+            uPilB: { value: new THREE.Vector3(0, 0, 1) },
             uMouse: { value: new THREE.Vector2(9, 9) },
             uAspect: { value: 1.6 },
             uTanHalf: { value: 0.52 },
@@ -633,99 +668,187 @@ function Orrery({ state }: { state: HomeState }) {
     );
 }
 
-/* ───────────────────────── Work: portals holding the real projects ───────────────────────── */
+/* ───────────────────────── Work: a column of light at the galaxy's heart ─────────────────────────
+   Galaxies throw a jet out of the core, square to the disc. The projects ride that axis: each
+   screenshot is a gently curved strip hugging the column, laid out on a rising spiral, and the
+   scroll turns the spiral until the next project faces the viewer. */
 
-function Portals({ state }: { state: HomeState }) {
-    const group = useRef<THREE.Group>(null);
-    const items = useRef<(THREE.Group | null)[]>([]);
+const PILLAR_R = 5; // radius the strips curve around
+const PILLAR_STEP = 1.1; // angle between neighbouring strips
+const PILLAR_RISE = 3.1; // how far each strip sits above the one before
+const PILLAR_HALF = 9; // half-length of the column
+const PILLAR_DEPTH = 26; // the galaxy's own depth, so the column stands on its core
+/* Size of each strip in world units at the column's depth, matched to its screenshot's aspect. */
+const PANEL_SIZE: [number, number][] = [
+    [6.0, 2.85],
+    [6.0, 2.71],
+    [2.9, 6.8],
+];
+/* The galaxy's normal (Galaxy: roll 0.32, tilt 0.3) leans the jet 18 degrees; the column keeps
+   about half of that lean so the screenshots stay readable. */
+const PILLAR_AXIS = (() => {
+    const roll = 0.15;
+    const tilt = 0.12;
+    const n = new THREE.Vector3(-Math.sin(roll) * Math.cos(tilt), Math.cos(roll) * Math.cos(tilt), Math.sin(tilt)).normalize();
+    return new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+})();
+
+/* How far the stars have gathered into the column (0..1). The galaxy writes it, the strips read it. */
+const PILLAR_STATE = { t: 0 };
+const PANEL_REF_DEPTH = 12; // depth the strip sizes above were drawn for
+const PIL_C = new THREE.Vector3();
+const PIL_U = new THREE.Vector3();
+const PIL_A = new THREE.Vector3();
+const PIL_B = new THREE.Vector3();
+const PIL_Q = new THREE.Quaternion();
+
+/* One frame for the stars and the strips: the column stands on the galaxy's own core (camera
+   space, straight ahead at the galaxy's depth) and follows the galaxy's lean. Returns its scale. */
+function pillarFrame(cam: THREE.PerspectiveCamera, aspect: number, pos: THREE.Vector3, quat: THREE.Quaternion) {
+    const narrow = aspect < 1.1;
+    cam.updateMatrixWorld();
+    const halfH = PILLAR_DEPTH * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
+    pos.copy(cam.localToWorld(_v.set(0, narrow ? -halfH * 0.15 : 0, -PILLAR_DEPTH)));
+    quat.copy(cam.quaternion).multiply(PILLAR_AXIS);
+    return (PILLAR_DEPTH / PANEL_REF_DEPTH) * (narrow ? 0.62 : Math.min(1, aspect / 1.7));
+}
+
+function Pillar({ state }: { state: HomeState }) {
+    const frame = useRef<THREE.Group>(null);
+    const sway = useRef<THREE.Group>(null);
+    const screw = useRef<THREE.Group>(null);
+    const panels = useRef<(THREE.Mesh | null)[]>([]);
     const hover = useRef(-1);
+    const shown = useRef(-2);
+    const turn = useRef(0);
+    const lean = useRef({ x: 0, z: 0 });
 
     const textures = useMemo(
         () =>
             PROJECT_IMAGES.map((src) => {
-                const t = new THREE.TextureLoader().load(src, (tex) => {
-                    // Crop the screenshot to a square, centred
-                    const a = tex.image.width / tex.image.height;
-                    if (a > 1) {
-                        tex.repeat.set(1 / a, 1);
-                        tex.offset.set((1 - 1 / a) / 2, 0);
-                    } else {
-                        tex.repeat.set(1, a);
-                        tex.offset.set(0, (1 - a) / 2);
-                    }
-                });
+                const t = new THREE.TextureLoader().load(src);
                 t.colorSpace = THREE.SRGBColorSpace;
                 t.anisotropy = 8;
                 return t;
             }),
         [],
     );
+    const geos = useMemo(
+        () =>
+            PANEL_SIZE.map(([w, h]) => {
+                const len = w / PILLAR_R;
+                return new THREE.CylinderGeometry(PILLAR_R, PILLAR_R, h, 56, 1, true, -len / 2, len);
+            }),
+        [],
+    );
+    const mats = useMemo(
+        () =>
+            textures.map(
+                (map) =>
+                    new THREE.MeshBasicMaterial({ map, transparent: true, side: THREE.DoubleSide, toneMapped: false }),
+            ),
+        [textures],
+    );
+    useEffect(
+        () => () => {
+            textures.forEach((t) => t.dispose());
+            geos.forEach((g) => g.dispose());
+            mats.forEach((m) => m.dispose());
+        },
+        [textures, geos, mats],
+    );
 
     useFrame(({ camera, clock, pointer, size }, dt) => {
-        const g = group.current;
-        if (!g) return;
-        const v = state.stage.work;
-        g.visible = v > 0.01;
-        if (!g.visible) {
+        const f = frame.current;
+        const sw = sway.current;
+        const sc = screw.current;
+        if (!f || !sw || !sc) return;
+        /* The strips appear once the stars have mostly gathered into the column. */
+        const amt = THREE.MathUtils.smoothstep(PILLAR_STATE.t, 0.5, 0.95);
+        f.visible = amt > 0.01;
+        if (!f.visible) {
             if (hover.current !== -1) {
                 hover.current = -1;
-                state.onHover(-1);
                 document.body.style.cursor = '';
             }
+            shown.current = -2;
             return;
         }
-        const aspect = size.width / size.height;
-        const wide = aspect > 1.2;
-        place(g, camera, wide ? 2.3 : 0, wide ? -0.5 : -2.6, 8);
-        g.scale.setScalar((0.6 + 0.4 * v) * Math.min(1, aspect / 1.7));
+        const cam = camera as THREE.PerspectiveCamera;
+        const frameScale = pillarFrame(cam, size.width / size.height, f.position, f.quaternion);
+        f.scale.setScalar(frameScale * (0.85 + 0.15 * amt));
 
+        /* Each project holds still for a moment, then the spiral turns to the next. */
+        const n = PANEL_SIZE.length;
+        const a = THREE.MathUtils.clamp(state.stage.workLocal, 0, 1) * (n - 1);
+        const i0 = Math.floor(a);
+        const e = THREE.MathUtils.clamp((a - i0 - 0.14) / 0.72, 0, 1);
+        const target = i0 + e * e * (3 - 2 * e);
+        turn.current += (target - turn.current) * Math.min(1, dt * 5);
+        const A = turn.current;
+        sc.rotation.y = -A * PILLAR_STEP;
+        sc.position.y = -A * PILLAR_RISE;
         const t = state.reduced ? 0 : clock.elapsedTime;
-        items.current.forEach((it, i) => {
-            if (!it) return;
-            const hot = hover.current === i;
-            const s = it.scale.x + ((hot ? 1.12 : 1) - it.scale.x) * Math.min(1, dt * 7);
-            it.scale.setScalar(s);
-            it.position.y = Math.sin(t * 0.6 + i * 1.3) * 0.08;
-            it.rotation.y += ((pointer.x * 0.35 + Math.sin(t * 0.4 + i) * 0.06) - it.rotation.y) * Math.min(1, dt * 4);
-            it.rotation.x += ((-pointer.y * 0.2) - it.rotation.x) * Math.min(1, dt * 4);
+        const k = Math.min(1, dt * 3);
+        lean.current.x += (-pointer.y * 0.07 + Math.sin(t * 0.31) * 0.018 - lean.current.x) * k;
+        lean.current.z += (pointer.x * 0.07 + Math.cos(t * 0.27) * 0.018 - lean.current.z) * k;
+        sw.rotation.x = lean.current.x;
+        sw.rotation.z = lean.current.z;
+
+        panels.current.forEach((m, i) => {
+            if (!m) return;
+            const c = Math.cos((i - A) * PILLAR_STEP);
+            m.visible = c > 0.02;
+            /* Each strip drifts a little on its own so the spiral is never frozen. */
+            m.position.y = i * PILLAR_RISE + Math.sin(t * 0.7 + i * 1.7) * 0.14;
+            m.rotation.y = i * PILLAR_STEP + Math.sin(t * 0.5 + i * 2.1) * 0.035;
+            const k = THREE.MathUtils.smoothstep(c, 0.1, 0.95);
+            const mat = m.material as THREE.MeshBasicMaterial;
+            mat.opacity = amt * (0.35 + 0.65 * k);
+            mat.color.setScalar(0.36 + 0.44 * k);
         });
+
+        /* The page's text follows whichever project faces the viewer, unless the pointer is on one. */
+        const eff = hover.current >= 0 ? hover.current : Math.min(n - 1, Math.max(0, Math.round(A)));
+        if (shown.current !== eff) {
+            shown.current = eff;
+            state.onHover(eff);
+        }
     });
 
     return (
-        <group ref={group} visible={false}>
-            {PROJECT_IMAGES.map((_, i) => (
-                <group
-                    key={i}
-                    ref={(el) => { items.current[i] = el; }}
-                    position={[(i - 1) * 2.7, 0, 0]}
-                    onPointerOver={(e) => {
-                        e.stopPropagation();
-                        hover.current = i;
-                        state.onHover(i);
-                        document.body.style.cursor = 'pointer';
-                    }}
-                    onPointerOut={() => {
-                        if (hover.current === i) {
-                            hover.current = -1;
-                            state.onHover(-1);
-                            document.body.style.cursor = '';
-                        }
-                    }}
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        state.onOpen(i);
-                    }}
-                >
-                    <mesh>
-                        <torusGeometry args={[1, 0.05, 32, 160]} />
-                        <meshStandardMaterial color={BRASS} metalness={1} roughness={0.16} />
-                    </mesh>
-                    <mesh position={[0, 0, -0.02]}>
-                        <circleGeometry args={[0.95, 80]} />
-                        <meshBasicMaterial map={textures[i]} toneMapped={false} />
-                    </mesh>
+        <group ref={frame} visible={false}>
+            <group ref={sway}>
+                <group ref={screw}>
+                    {PANEL_SIZE.map((_, i) => (
+                        <mesh
+                            key={i}
+                            ref={(el) => {
+                                panels.current[i] = el;
+                            }}
+                            geometry={geos[i]}
+                            material={mats[i]}
+                            position={[0, i * PILLAR_RISE, 0]}
+                            rotation={[0, i * PILLAR_STEP, 0]}
+                            onPointerOver={(e) => {
+                                e.stopPropagation();
+                                hover.current = i;
+                                document.body.style.cursor = 'pointer';
+                            }}
+                            onPointerOut={() => {
+                                if (hover.current === i) {
+                                    hover.current = -1;
+                                    document.body.style.cursor = '';
+                                }
+                            }}
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                state.onOpen(i);
+                            }}
+                        />
+                    ))}
                 </group>
-            ))}
+            </group>
         </group>
     );
 }
@@ -945,6 +1068,13 @@ function Galaxy({ state }: { state: HomeState }) {
         const helixH = halfH * 1.7;
         const helixR = Math.min(halfH * 0.4, halfW * 0.22);
 
+        /* The column of light stands on the core: the stars that join it and the strips share one frame. */
+        PILLAR_STATE.t += (state.stage.work - PILLAR_STATE.t) * Math.min(1, dt * 1.2);
+        const pillarScale = pillarFrame(cam, cam.aspect, PIL_C, PIL_Q);
+        PIL_U.set(0, PILLAR_HALF * pillarScale, 0).applyQuaternion(PIL_Q);
+        PIL_A.set(pillarScale, 0, 0).applyQuaternion(PIL_Q);
+        PIL_B.set(0, 0, pillarScale).applyQuaternion(PIL_Q);
+
         for (const l of [layers.nebula, layers.stars, layers.dust]) {
             const u = (l.material as THREE.ShaderMaterial).uniforms;
             u.uTime.value = state.reduced ? 0 : time;
@@ -970,6 +1100,11 @@ function Galaxy({ state }: { state: HomeState }) {
             u.uTanHalf.value = tanHalf;
             u.uInter.value = ms.inter;
             u.uPxr.value = gl.getPixelRatio();
+            u.uPillar.value = PILLAR_STATE.t;
+            u.uPilC.value.copy(PIL_C);
+            u.uPilU.value.copy(PIL_U);
+            u.uPilA.value.copy(PIL_A);
+            u.uPilB.value.copy(PIL_B);
         }
         /* The dust lane darkens as the galaxy opens. */
         (layers.dust.material as THREE.ShaderMaterial).uniforms.uAlpha.value = 0.07 + 0.1 * burst.current * (1 - word.current);
@@ -1013,8 +1148,7 @@ function Galaxy({ state }: { state: HomeState }) {
             <primitive object={layers.stars} />
             <primitive object={layers.dust} />
             <ambientLight intensity={0.12} />
-            {/* TEMP: portals hidden so the galaxy can be judged on its own. Set to true to restore. */}
-            {SHOW_PORTALS && <Portals state={state} />}
+            <Pillar state={state} />
             <SkyChart state={state} />
         </>
     );

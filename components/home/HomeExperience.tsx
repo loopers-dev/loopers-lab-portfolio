@@ -183,7 +183,7 @@ export default function HomeExperience() {
     const [state] = useState<HomeState>(() => ({
         progress: 0,
         reduced: false,
-        stage: { process: 0, work: 0, step: 0, service: 0, serviceActive: 0, serviceLocal: 0, converge: 0, morph: 0, burst: 0, word: 0, svS0: 0, svS1: 0, svApproach: 0 },
+        stage: { process: 0, work: 0, step: 0, service: 0, serviceActive: 0, serviceLocal: 0, converge: 0, morph: 0, burst: 0, word: 0, svS0: 0, svS1: 0, svApproach: 0, workLocal: 0 },
         onHover: () => {},
         onOpen: () => {},
     }));
@@ -240,6 +240,8 @@ export default function HomeExperience() {
             };
             state.stage.process = presence(processSec.current);
             state.stage.work = presence(workSec.current);
+            const rw = workSec.current?.getBoundingClientRect();
+            state.stage.workLocal = rw ? clamp(-rw.top / Math.max(1, rw.height - vh)) : 0;
             /* Sections on the stream draw the light toward one point. */
             state.stage.converge = 0;
             /* The stream gathers into the loop across the whole run from Services into How We Work,
@@ -337,7 +339,7 @@ export default function HomeExperience() {
         text: t(`about.cylinders.${k}.description`),
     }));
 
-    const activeProject = hover >= 0 ? PROJECTS[hover] : null;
+    const activeProject = PROJECTS[hover >= 0 ? hover : 0];
 
     return (
         <div ref={root} className="hx-root">
@@ -430,21 +432,15 @@ export default function HomeExperience() {
                 </div>
             </section>
 
-            {/* Work: three portals in the scene */}
+            {/* Work: the projects ride a column of light at the galaxy's core */}
             <section ref={workSec} className="hx-tall hx-work">
                 <div className="hx-pin">
                     <div className="hx-wrap">
                         <h2 className="hx-h2">{t('landing.workLead')}</h2>
-                        <div className="hx-work-info" aria-live="polite">
-                            {activeProject ? (
-                                <>
-                                    <h3>{activeProject.name}</h3>
-                                    <p>{t(`work.projects.${activeProject.key}.description`)}</p>
-                                    <span className="hx-link">{t('landing.workOpen')}</span>
-                                </>
-                            ) : (
-                                <p className="hx-muted">{t('landing.workHint')}</p>
-                            )}
+                        <div className="hx-work-info">
+                            <h3>{activeProject.name}</h3>
+                            <p>{t(`work.projects.${activeProject.key}.description`)}</p>
+                            <Link href={`/work#${activeProject.id}`} className="hx-link">{t('landing.workOpen')}</Link>
                         </div>
                         <ul className="hx-work-links">
                             {PROJECTS.map((p) => (
@@ -452,6 +448,7 @@ export default function HomeExperience() {
                             ))}
                             <li><Link href="/work" className="hx-link">{t('landing.workAll')}</Link></li>
                         </ul>
+                        <p className="hx-muted hx-work-hint">{t('landing.workHint')}</p>
                     </div>
                 </div>
             </section>
@@ -588,9 +585,11 @@ export default function HomeExperience() {
 .hx-work-links a:hover{color:var(--ink)}
 .hx-work-links .hx-link{margin-top:0}
 
-/* TEMP: Work section content and veil hidden so the galaxy shows on its own */
-.hx-work .hx-pin::before{display:none}
-.hx-work .hx-wrap{visibility:hidden}
+.hx-work{height:340svh}
+.hx-work .hx-h2{font-size:clamp(1.7rem,2.7vw,2.5rem);max-width:12ch}
+.hx-work-info{max-width:25ch}
+.hx-work .hx-work-links{flex-direction:column;gap:6px;max-width:25ch}
+.hx-work-hint{margin-top:20px;font-size:.9rem}
 .hx-closewrap{position:relative;z-index:1;height:240svh}
 .hx-close-pin{flex-direction:column;align-items:stretch;justify-content:space-between;padding:14svh 0 0}
 .hx-close{text-align:center;opacity:0}
