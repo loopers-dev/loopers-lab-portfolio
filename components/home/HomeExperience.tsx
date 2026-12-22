@@ -29,8 +29,11 @@ const FOOT_LINKS: [string, string][] = [
 
 const PROJECTS = [
     { id: 'academix', name: 'Academix', key: 'academix' },
+    { id: 'ecofit', name: 'EcoFit', key: 'ecofit' },
     { id: 'nclake', name: 'NC Lake Homes', key: 'nclake' },
     { id: 'selecttech', name: 'SelectTech Inc', key: 'selecttech' },
+    { id: 'selectsecurity', name: 'Select Tech Security', key: 'selectsecurity' },
+    { id: 'homesley', name: 'Homesley Dental of Lenoir', key: 'homesley' },
 ];
 
 const SERVICE_KEYS = ['ux', 'building', 'hosting', 'maintenance', 'automation', 'analytics'] as const;
@@ -189,7 +192,7 @@ export default function HomeExperience() {
     }));
 
     const openProject = useCallback((i: number) => {
-        window.location.assign(`/work#${PROJECTS[i].id}`);
+        window.location.assign(`/showcase#${PROJECTS[i].id}`);
     }, []);
 
     useEffect(() => {
@@ -440,13 +443,13 @@ export default function HomeExperience() {
                         <div className="hx-work-info">
                             <h3>{activeProject.name}</h3>
                             <p>{t(`work.projects.${activeProject.key}.description`)}</p>
-                            <Link href={`/work#${activeProject.id}`} className="hx-link">{t('landing.workOpen')}</Link>
+                            <Link href={`/showcase#${activeProject.id}`} className="hx-link">{t('landing.workOpen')}</Link>
                         </div>
                         <ul className="hx-work-links">
                             {PROJECTS.map((p) => (
-                                <li key={p.id}><Link href={`/work#${p.id}`}>{p.name}</Link></li>
+                                <li key={p.id}><Link href={`/showcase#${p.id}`}>{p.name}</Link></li>
                             ))}
-                            <li><Link href="/work" className="hx-link">{t('landing.workAll')}</Link></li>
+                            <li><Link href="/showcase" className="hx-link">{t('landing.workAll')}</Link></li>
                         </ul>
                         <p className="hx-muted hx-work-hint">{t('landing.workHint')}</p>
                     </div>
@@ -585,7 +588,7 @@ export default function HomeExperience() {
 .hx-work-links a:hover{color:var(--ink)}
 .hx-work-links .hx-link{margin-top:0}
 
-.hx-work{height:340svh}
+.hx-work{height:560svh}
 .hx-work .hx-h2{font-size:clamp(1.7rem,2.7vw,2.5rem);max-width:12ch}
 .hx-work-info{max-width:25ch}
 .hx-work .hx-work-links{flex-direction:column;gap:6px;max-width:25ch}

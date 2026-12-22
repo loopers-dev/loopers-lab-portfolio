@@ -19,7 +19,15 @@ export interface HomeState {
     onOpen: (i: number) => void;
 }
 
-export const PROJECT_IMAGES = ['/home/academix.jpg', '/home/nclake.jpg', '/home/selecttech.jpg'];
+/* One mockup tile per project, in the same order as PROJECTS in HomeExperience. */
+export const PROJECT_IMAGES = [
+    '/showcase/academix/mockup.webp',
+    '/showcase/ecofit/mockup.webp',
+    '/showcase/nclake/mockup.webp',
+    '/showcase/selecttech/mockup.webp',
+    '/showcase/selecttech-security/mockup.webp',
+    '/showcase/homesley/mockup.webp',
+];
 
 const BRASS = '#F2B91B';
 
@@ -679,11 +687,7 @@ const PILLAR_RISE = 3.1; // how far each strip sits above the one before
 const PILLAR_HALF = 9; // half-length of the column
 const PILLAR_DEPTH = 26; // the galaxy's own depth, so the column stands on its core
 /* Size of each strip in world units at the column's depth, matched to its screenshot's aspect. */
-const PANEL_SIZE: [number, number][] = [
-    [6.0, 2.85],
-    [6.0, 2.71],
-    [2.9, 6.8],
-];
+const PANEL_SIZE: [number, number][] = PROJECT_IMAGES.map(() => [6.0, 3.0]);
 /* The galaxy's normal (Galaxy: roll 0.32, tilt 0.3) leans the jet 18 degrees; the column keeps
    about half of that lean so the screenshots stay readable. */
 const PILLAR_AXIS = (() => {

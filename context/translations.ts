@@ -32,7 +32,7 @@ export const translations = {
             servicesHint: 'Point at a group of stars to read about it.',
             servicesAll: 'All services',
             workLead: 'Every project comes with the architecture behind it.',
-            workOpen: 'Read the case study',
+            workOpen: 'See every screen',
             workAll: 'All projects',
             workHint: 'Scroll to turn the column. Click a project to open it.',
             teamLink: 'Meet the team',
@@ -360,6 +360,12 @@ export const translations = {
                     challenge: "Migrating a monolithic on-premises application to cloud infrastructure without service interruption or data loss during the transition window.",
                     architecture: "Strangler Fig migration pattern via API gateways, containerized microservices on AWS EKS, parallel database synchronization during cutover."
                 },
+                selectsecurity: {
+                    description: "A lead-generation site for a licensed, veteran-owned security installer in Hickory, NC, covering home security, alarm systems, video surveillance and medical alert, with a free-estimate flow on every page.",
+                },
+                homesley: {
+                    description: "A practice site for a general and cosmetic dental office in Lenoir, NC, with the dentists, services, insurance and first-visit information, and a one-tap call and appointment request on every screen.",
+                },
                 selecttech: {
                     description: "AI-powered IT solutions and cybersecurity platform for a 23-year-old NC-based MSP, covering compliance management, managed IT services, device repair, and network infrastructure.",
                     challenge: "Consolidating a wide service portfolio — FTC Safeguards, PCI, HIPAA compliance, device repair, and network infrastructure — into a single, structured web presence.",
@@ -399,7 +405,7 @@ export const translations = {
             servicesHint: 'Rê chuột vào một chòm sao để đọc chi tiết.',
             servicesAll: 'Tất cả dịch vụ',
             workLead: 'Mỗi dự án đi kèm kiến trúc phía sau nó.',
-            workOpen: 'Đọc chi tiết dự án',
+            workOpen: 'Xem toàn bộ màn hình',
             workAll: 'Tất cả dự án',
             workHint: 'Cuộn để xoay cột. Bấm vào dự án để mở.',
             teamLink: 'Gặp đội ngũ',
@@ -726,6 +732,12 @@ export const translations = {
                     description: "Hiện đại hóa và chuyển đổi đám mây cho các hệ thống doanh nghiệp quy mô lớn, chuyển đổi ứng dụng WinForms cũ sang nền tảng web hiện đại.",
                     challenge: "Di chuyển hệ thống phần mềm doanh nghiệp nguyên khối (Monolith) cũ sang hạ tầng đám mây hiện đại mà không gây gián đoạn dịch vụ.",
                     architecture: "Áp dụng mô hình chuyển đổi Strangler Fig thông qua API Gateways, chuyển đổi sang Microservices chạy trên AWS EKS và đồng bộ hóa cơ sở dữ liệu song song."
+                },
+                selectsecurity: {
+                    description: "Website thu hút khách hàng cho đơn vị lắp đặt an ninh có giấy phép do cựu quân nhân sáng lập tại Hickory, NC, gồm an ninh gia đình, hệ thống báo động, camera giám sát và báo động y tế, kèm luồng nhận báo giá miễn phí trên mọi trang.",
+                },
+                homesley: {
+                    description: "Website cho phòng nha khoa tổng quát và thẩm mỹ tại Lenoir, NC, gồm thông tin bác sĩ, dịch vụ, bảo hiểm và lần khám đầu tiên, với nút gọi và đặt lịch chỉ một chạm trên mọi màn hình.",
                 },
                 selecttech: {
                     description: "Giải pháp CNTT & nền tảng an ninh mạng hỗ trợ bởi AI cho MSP 23 năm tuổi tại Bắc Carolina — bao gồm quản lý tuân thủ, CNTT, sửa chữa thiết bị và hạ tầng.",

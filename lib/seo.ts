@@ -24,6 +24,7 @@ export const siteConfig = {
         { path: '/', label: 'Home', priority: 1, changeFrequency: 'weekly' as const },
         { path: '/services', label: 'Services', priority: 0.9, changeFrequency: 'monthly' as const },
         { path: '/work', label: 'Work', priority: 0.8, changeFrequency: 'monthly' as const },
+        { path: '/showcase', label: 'Showcase', priority: 0.8, changeFrequency: 'monthly' as const },
         { path: '/process', label: 'Process', priority: 0.8, changeFrequency: 'monthly' as const },
         { path: '/about', label: 'About', priority: 0.7, changeFrequency: 'monthly' as const },
         { path: '/contact', label: 'Contact', priority: 0.8, changeFrequency: 'monthly' as const },

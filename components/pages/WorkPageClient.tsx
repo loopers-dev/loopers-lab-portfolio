@@ -175,7 +175,7 @@ export default function WorkPageClient() {
 
                     <motion.div layout className="grid md:grid-cols-2 gap-8">
                         {filteredProjects.map((project, index) => {
-                            const localizedProject = t.projects[project.id as keyof typeof t.projects];
+                            const localizedProject = t.projects[project.id as keyof typeof t.projects] as { description?: string; challenge?: string; architecture?: string } | undefined;
                             return (
                                 <motion.div key={project.id} id={project.id} layout initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -30 }} transition={{ delay: index * 0.1 }} className="h-full">
                                     <TiltCard tiltAmount={6} scale={1.01} className="h-full flex flex-col">
